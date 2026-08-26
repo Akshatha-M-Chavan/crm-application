@@ -1,6 +1,6 @@
 import { windowHandle, selectTodayDate } from '../utils/utils'
 
-
+//Create Class
 export class contactclass{
     constructor(page){
          this.page=page;
