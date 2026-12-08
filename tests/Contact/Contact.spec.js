@@ -116,7 +116,7 @@ import { random } from '../../utils/utils'
 // })
 
 
-test("POM2 Testfile 2", async ({page}) => {
+test("POM2 Testfile 2 @smoke", async ({page}) => {
     // let sign = new loginclass(page)
     // await sign.launchurl(login.url)
     // await sign.details(login.user_name, login.user_password)

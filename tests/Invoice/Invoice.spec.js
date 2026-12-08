@@ -75,7 +75,7 @@ import { login, random } from '../../utils/utils'
 
 // })
 
-test("POM",async({page})=>{
+test("POM @Regression",async({page})=>{
      // let Signin=new loginclass(page)
      // await Signin.launchurl(login.url)
      // await Signin.details(login.user_name,login.user_password)
