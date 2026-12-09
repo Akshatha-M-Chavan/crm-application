@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    // ADDED: stops the HTML report from trying to open a browser on the Jenkins machine
+    environment {
+        PLAYWRIGHT_HTML_OPEN = 'never'
+    }
+
     parameters {
         choice(name: 'SUITE',
                choices: ['all', 'smoke', 'regression', 'specific-file', 'specific-test'],
@@ -29,7 +34,8 @@ pipeline {
         stage('Run Tests') {
             steps {
                 script {
-                    def cmd = 'npx playwright test'
+                    // CHANGED: list shows file and test names in the console, html creates the report, trace records traces
+                    def cmd = 'npx playwright test --reporter=list,html --trace on'
 
                     if (params.SUITE == 'smoke') {
                         cmd += ' --grep @smoke'
@@ -50,7 +56,8 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true
+            // CHANGED: also archive test-results, where the trace files are saved
+            archiveArtifacts artifacts: 'playwright-report/**, test-results/**', allowEmptyArchive: true
         }
     }
 }
